@@ -56,8 +56,9 @@ The App utilizes the following professional services for smooth service provisio
 - Aozora Bunko work catalog cache and downloaded work text files are also stored on the device and removed when the user deletes them or uninstalls the App.
 - **Text Processing**: When using the App's local AI voices, document content is processed within the device. When using system voices, processing methods follow the operating system's TTS settings and provider policies.
 - **Voice Cloning Audio Processing**: In the 'Create My Voice' feature, recorded or imported audio (microphone recording/WAV file) is analyzed on-device only, and only the analysis result (voice characteristics) is stored on the device. Original audio files are not transmitted to or stored on a server. Microphone permission is requested only when using the feature. Created voices can be deleted within the App or are removed when the App is uninstalled.
-- Google account information and synced reading progress records are deleted together when the account is deleted.
+- Google account information and synced reading progress records are deleted together when the account is permanently deleted.
 - The text of web pages extracted through 'Open URL' is stored on the device only, up to the 50 most recent pages (older ones are replaced automatically), and is removed when the App is uninstalled.
+- **Retention Required by Law**: Purchase records that must be retained under applicable laws (the product purchased and the purchase date, without your account identifier) are kept separately from other data for 5 years after account deletion, and then destroyed.
 
 ## 6. User Rights and Opt-Out Methods
 
@@ -73,7 +74,7 @@ Users can request deletion of their account and related data at any time.
 - **Email request**: Request account deletion via kybirdlabs@gmail.com
 - **Deletion guide page**: https://kybird.github.io/TTSTextReader_Support/account-deletion.html (available without the App)
 
-Upon deletion request, account information, subscription status, and user data stored in Firestore are permanently deleted.
+When you request deletion, you are signed out immediately and your account is deactivated. If you sign in again within 30 days of the request, your account and data are restored. After 30 days, account information, subscription status, and user data stored in Firestore are permanently deleted. The same 30-day period applies to email requests. Accounts with an active paid subscription can request deletion after cancelling the subscription in Google Play and after the subscription period ends.
 
 ## 8. Contact
 

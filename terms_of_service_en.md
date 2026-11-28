@@ -124,10 +124,12 @@ Matters concerning the collection, use, and retention of personal information ar
 
 Users may request deletion of their account and related data at any time.
 
-1. **In-app deletion**: Settings > Account Management > Delete Account for immediate deletion.
+1. **In-app deletion**: You can request deletion via Settings > Account Management > Delete Account. You are signed out immediately and your account is deactivated.
 2. **Email request**: Account deletion can be requested via kybirdlabs@gmail.com.
-3. Upon deletion request, account information, subscription records, and user data stored on the server are permanently deleted.
-4. **Deletion guide page**: https://kybird.github.io/TTSTextReader_Support/account-deletion.html — available even after uninstalling the App.
+3. Accounts with an active paid subscription cannot request deletion. Please cancel the subscription in Google Play first and request deletion after the subscription period ends. Cancelling a subscription is done directly in Google Play and is separate from account deletion.
+4. If you sign in again within 30 days of the request, your account and data are restored. After 30 days, account information, subscription records, and user data stored on the server are permanently deleted.
+5. Purchase records that must be retained under applicable laws (such as the Electronic Commerce Act) are kept for 5 years, separated from your account identifier, and then destroyed.
+6. **Deletion guide page**: https://kybird.github.io/TTSTextReader_Support/account-deletion.html — available even after uninstalling the App.
 
 ## Article 17 (Contact)
 
