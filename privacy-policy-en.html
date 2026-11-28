@@ -51,7 +51,10 @@
 <li><strong>Advertising Identifier (AD_ID / IDFA)</strong>: May be collected for displaying in-app banner ads and providing personalized advertising.</li>
 <li><strong>In-App Purchase Information</strong>: When purchasing subscription products (ad removal), receipt information from Google Play / Apple App Store is referenced to verify payment status. (Financial information such as card numbers is not directly collected.)</li>
 <li><strong>Device Information</strong>: Device model name, OS version, etc. may be collected for app troubleshooting and optimization.</li>
-<li><strong>App Settings and Usage Records</strong>: App settings, bookmarks, last reading position, premium subscription status, etc. are stored in the device's local storage for user convenience. (Not transmitted to a server.)</li>
+<li><strong>Diagnostic Feedback</strong>: Only when the user directly chooses 'Send Diagnostic Feedback', the app state and error information are transmitted to the developer's server together with the text of the sentence being read at that moment, for troubleshooting. Nothing is sent unless the user sends it.</li>
+<li><strong>Google Account Information</strong>: When creating an account with Google Sign-In, the email address, name (display name), and profile photo URL are collected and kept through Firebase Authentication. The main features (opening and reading documents) are available without signing in.</li>
+<li><strong>Reading Progress Sync</strong>: When signed in with Google, the file name, last reading position, and progress percentage of documents are stored per account in the developer's cloud database (Firestore) so that reading can continue across devices. The content of documents is not transmitted.</li>
+<li><strong>App Settings and Usage Records</strong>: App settings, bookmarks, last reading position, premium subscription status, etc. are stored in the device's local storage for user convenience. (When signed in, only the file name and reading position are synced as described in 'Reading Progress Sync' above.)</li>
 </ul>
 
 <h2>2. Purpose of Personal Information Use</h2>
@@ -59,6 +62,8 @@
 <li><strong>Ad Display</strong>: Providing banner ads through Google AdMob</li>
 <li><strong>Subscription Service</strong>: Verifying payment status and activating features for the 'Background Playback + Ad Removal' premium product</li>
 <li><strong>Service Improvement</strong>: Error analysis and feature enhancement</li>
+<li><strong>Account and Sync</strong>: Managing the Google Sign-In account and syncing reading positions across devices</li>
+<li><strong>Reading Web Pages</strong>: Opening a web page at the address entered by the user to read its content aloud</li>
 </ul>
 
 <h2>3. Third-Party Services and Data Sharing</h2>
@@ -66,12 +71,13 @@
 <ul>
 <li><strong>Google AdMob</strong>: Ad display and tracking (in compliance with Google AdMob policies)</li>
 <li><strong>Google Play Billing / Apple In-App Purchase</strong>: In-app purchase processing and management</li>
-<li><strong>Firebase</strong>: App analytics and crash report collection (Analytics, Crashlytics)</li>
+<li><strong>Firebase</strong>: App analytics and crash report collection (Analytics, Crashlytics), Google Sign-In account management (Authentication), and storage of synced reading progress (Firestore)</li>
 <li><strong>HuggingFace (huggingface.co)</strong>: Downloading high-quality AI TTS voice synthesis models (only when the user chooses to download models)</li>
 <li><strong>Gutendex / Project Gutenberg</strong>: Public domain book search, catalog browsing, cover display, and book downloads. Search terms and selected filters are transmitted to Gutendex; book files are downloaded from the respective server.</li>
 <li><strong>Wikisource (wikisource.org)</strong>: Multilingual public literature search and full-text download. Search terms and selected language edition are transmitted to the corresponding Wikisource server; the selected work's text is downloaded and saved on the device.</li>
 <li><strong>Aozora Bunko (www.aozora.gr.jp)</strong>: Japanese classical literature archive. Catalog (CSV) is downloaded and cached; full text is downloaded to the device. All works are in the public domain.</li>
 <li><strong>Operating System TTS Provider</strong>: When using a system voice, text is transmitted to the OS TTS service. Processing location depends on OS settings and provider policies.</li>
+<li><strong>Websites Opened by the User</strong>: The address entered in 'Open URL' is requested directly from that website, and the page content is extracted on the device. Addresses visited and browsing history are not transmitted to the developer. If the website uses cookies or similar technologies, they are handled under that website's own policies.</li>
 </ul>
 
 <h2>4. Advertising and Subscription Policies</h2>
@@ -91,6 +97,8 @@
 <li>Downloaded book files and library information are stored on the device and removed upon deletion.</li>
 <li><strong>Text Processing</strong>: Local AI voices process document content on-device only. System voices follow OS TTS policies.</li>
 <li><strong>Voice Cloning Audio Processing</strong>: Recorded audio is analyzed on-device only; only the analysis result is stored on the device. Original audio files are never transmitted to a server. Created voices can be deleted within the App.</li>
+<li>Google account information and synced reading progress records are deleted together when the account is deleted.</li>
+<li>The text of web pages extracted through 'Open URL' is stored on the device only, up to the 50 most recent pages (older ones are replaced automatically), and is removed when the App is uninstalled.</li>
 </ul>
 
 <h2>6. User Rights and Opt-Out Methods</h2>
@@ -116,7 +124,7 @@
 <li><strong>Email</strong>: kybirdlabs@gmail.com</li>
 </ul>
 
-<p class="updated"><strong>Last Updated</strong>: October 15, 2026</p>
+<p class="updated"><strong>Last Updated</strong>: November 28, 2026</p>
 
 <footer>
   <a href="./terms-of-service.html">이용약관 (KO)</a> ·

@@ -11,13 +11,18 @@ The App collects minimal information necessary to provide its services.
 - **Advertising Identifier (AD_ID / IDFA)**: May be collected for displaying in-app banner ads and providing personalized advertising.
 - **In-App Purchase Information**: When purchasing subscription products (ad removal), receipt information from Google Play / Apple App Store is referenced to verify payment status. (Financial information such as card numbers is not directly collected.)
 - **Device Information**: Device model name, OS version, etc. may be collected for app troubleshooting and optimization.
-- **App Settings and Usage Records**: App settings, bookmarks, last reading position, premium subscription status, etc. are stored in the device's local storage for user convenience. (Not transmitted to a server.)
+- **Diagnostic Feedback**: Only when the user directly chooses 'Send Diagnostic Feedback', the app state and error information are transmitted to the developer's server together with the text of the sentence being read at that moment, for troubleshooting. Nothing is sent unless the user sends it.
+- **Google Account Information**: When creating an account with Google Sign-In, the email address, name (display name), and profile photo URL are collected and kept through Firebase Authentication. The main features (opening and reading documents) are available without signing in.
+- **Reading Progress Sync**: When signed in with Google, the file name, last reading position, and progress percentage of documents are stored per account in the developer's cloud database (Firestore) so that reading can continue across devices. The content of documents is not transmitted.
+- **App Settings and Usage Records**: App settings, bookmarks, last reading position, premium subscription status, etc. are stored in the device's local storage for user convenience. (When signed in, only the file name and reading position are synced as described in 'Reading Progress Sync' above.)
 
 ## 2. Purpose of Personal Information Use
 
 - **Ad Display**: Providing banner ads through Google AdMob
 - **Subscription Service**: Verifying payment status and activating features for the 'Background Playback + Ad Removal' premium product
 - **Service Improvement**: Error analysis and feature enhancement
+- **Account and Sync**: Managing the Google Sign-In account and syncing reading positions across devices
+- **Reading Web Pages**: Opening a web page at the address entered by the user to read its content aloud
 
 ## 3. Third-Party Services and Data Sharing
 
@@ -25,12 +30,13 @@ The App utilizes the following professional services for smooth service provisio
 
 - **Google AdMob**: Ad display and tracking (in compliance with Google AdMob policies)
 - **Google Play Billing / Apple In-App Purchase**: In-app purchase processing and management
-- **Firebase**: App analytics and crash report collection (Analytics, Crashlytics)
+- **Firebase**: App analytics and crash report collection (Analytics, Crashlytics), Google Sign-In account management (Authentication), and storage of synced reading progress (Firestore)
 - **HuggingFace (huggingface.co)**: Downloading high-quality AI TTS voice synthesis models (only when the user chooses to download models)
 - **Gutendex / Project Gutenberg**: Public domain book search, catalog browsing, cover display, and book downloads. Search terms entered by the user and selected language/subject filters are transmitted to Gutendex, and book files are downloaded from the respective download server to the device.
 - **Wikisource (wikisource.org)**: Multilingual public literature search and full-text download from the Wikimedia Foundation. Search terms entered by the user and selected language edition (ko/en/zh/ja/es/fr) are transmitted to the corresponding language's Wikisource server (`{lang}.wikisource.org`), and the selected work's full text (HTML) is downloaded to the device, converted to plain text, and saved.
 - **Aozora Bunko (www.aozora.gr.jp)**: Japanese classical literature archive. The work catalog (CSV, approximately 2MB) is downloaded upon first access and cached on the device; subsequent search and category filtering are performed offline on the device. The full text (Shift_JIS encoded zip) of works the user chooses to download is downloaded to the device, converted to UTF-8, and saved. All works are in the public domain.
 - **Operating System TTS Provider**: When the user selects a system voice, the text to be read is transmitted to the operating system's TTS service (Android, iOS, etc.). Whether processing is on-device or online depends on the selected system voice, OS settings, and provider policies.
+- **Websites Opened by the User**: The address entered in 'Open URL' is requested directly from that website, and the page content is extracted on the device. The addresses visited and the browsing history are not transmitted to the developer. If the website uses cookies or similar technologies, they are handled under that website's own policies.
 
 ## 4. Advertising and Subscription Policies
 
@@ -50,6 +56,8 @@ The App utilizes the following professional services for smooth service provisio
 - Aozora Bunko work catalog cache and downloaded work text files are also stored on the device and removed when the user deletes them or uninstalls the App.
 - **Text Processing**: When using the App's local AI voices, document content is processed within the device. When using system voices, processing methods follow the operating system's TTS settings and provider policies.
 - **Voice Cloning Audio Processing**: In the 'Create My Voice' feature, recorded or imported audio (microphone recording/WAV file) is analyzed on-device only, and only the analysis result (voice characteristics) is stored on the device. Original audio files are not transmitted to or stored on a server. Microphone permission is requested only when using the feature. Created voices can be deleted within the App or are removed when the App is uninstalled.
+- Google account information and synced reading progress records are deleted together when the account is deleted.
+- The text of web pages extracted through 'Open URL' is stored on the device only, up to the 50 most recent pages (older ones are replaced automatically), and is removed when the App is uninstalled.
 
 ## 6. User Rights and Opt-Out Methods
 
@@ -75,4 +83,4 @@ For questions about this policy, please contact:
 - **Email**: kybirdlabs@gmail.com
 
 ---
-**Last Updated**: October 15, 2026
+**Last Updated**: November 28, 2026

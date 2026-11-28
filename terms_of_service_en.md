@@ -94,6 +94,7 @@ Users shall not:
 1. The developer owns the copyright to all content of the App, including software, design, UI, and AI models.
 2. The copyright of text files read or played through the App belongs to the original copyright holders of that content.
 3. TTS voices generated within the App may only be used for personal purposes; commercial redistribution is prohibited.
+4. The content of web pages that the user directly enters through the 'Open URL' feature is content provided by the respective website, and the rights and conditions for its use are a matter between that website and the user. The App only delivers the address entered by the user to that website and provides a means to read aloud the text displayed on the screen, and the user is responsible for complying with the terms of use of each website.
 
 ## Article 12 (Service Changes and Discontinuation)
 
@@ -136,4 +137,4 @@ For inquiries regarding these Terms, please contact:
 - **Email**: kybirdlabs@gmail.com
 
 ---
-**Last Updated**: October 15, 2026
+**Last Updated**: November 28, 2026
